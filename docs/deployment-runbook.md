@@ -1,6 +1,6 @@
 # Build, release and withdrawal runbook
 
-Version 0.1.0 is a source release. The public catalog starts empty. The release pipeline can publish an image to GitHub Container Registry (GHCR). No server is configured for automatic deployment. The release check blocks publication until a maintainer supplies a real security contact and an accurate log retention period.
+Version 0.1.0 is a source release. The public catalog starts empty. The release pipeline can publish an image to GitHub Container Registry (GHCR). No server is configured for automatic deployment. [Private vulnerability reporting](https://github.com/crypto-2042/webmcp-market/security/advisories/new) is enabled. The release check blocks publication until a maintainer verifies the hosting log retention period. The Vercel [runtime log window](https://vercel.com/docs/logs/runtime) alone does not establish how long the platform retains static access logs.
 
 ## Build inputs
 

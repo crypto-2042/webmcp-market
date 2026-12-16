@@ -67,6 +67,8 @@ Browser tests use port 4183. Set `AGENT_TABSET_CHROME_NATIVE` to the Chrome for 
 
 1. Follow the [English submission guide](http://127.0.0.1:4173/en/guides/publish/) in your preview or the [authoring reference](docs/adapter-authoring.md). Prepare the entry, publisher, versioned package and verification evidence. Run `pnpm validate:catalog` after the initial build.
 2. Open a pull request. Maintainers verify ownership and review records. Published digests are immutable. Use a new version for fixes.
-3. Follow the [deployment runbook](docs/deployment-runbook.md) before going live. Tagging the source does not deploy a site. The Release workflow on main will stop at the release check until a real security contact and hosting log retention period are configured.
+3. Follow the [deployment runbook](docs/deployment-runbook.md) before going live. Tagging the source does not deploy a site. The Release workflow on main stops until the hosting log retention period is verified.
+
+[Report a vulnerability privately](https://github.com/crypto-2042/webmcp-market/security/advisories/new). Keep sensitive details out of public issues.
 
 Developer references cover [catalog schemas](packages/catalog/README.md), [upstream snapshots](packages/contracts/README.md) and [dependency decisions](docs/dependency-decisions.md). Keep private keys, local environment files, internal site settings and build outputs out of Git.

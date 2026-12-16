@@ -3,6 +3,6 @@
   "mode": "download-only",
   "siteOrigin": null,
   "supportUrl": "https://github.com/crypto-2042/webmcp-market/issues",
-  "securityContact": "security@example.test",
+  "securityContact": "https://github.com/crypto-2042/webmcp-market/security/advisories/new",
   "logRetentionDays": null
 }
