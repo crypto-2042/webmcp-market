@@ -67,7 +67,7 @@ pnpm audit
 
 1. 阅读 [Adapter 编写与投稿指南](docs/adapter-authoring.md)。准备条目、发布者、版本包与验证证据，构建后用 `pnpm validate:catalog` 校验。
 2. 通过 PR 提交。维护者核验发布权和审核记录。已发布版本的摘要不可更改，修复需发布新版本。
-3. 站点上线前按[部署与撤回手册](docs/deployment-runbook.md)完成配置。源码标签不触发部署。托管日志保留天数尚待核实，推送 main 后 Release 工作流会在发布检查处停止。
+3. 站点上线前按[部署与撤回手册](docs/deployment-runbook.md)完成配置。推送到 `main` 自动运行 [Code check](.github/workflows/code-check.yml)。核实托管日志保留天数并更新配置后，在 GitHub Actions 中选择 `main` 分支手动运行 [Release](.github/workflows/release.yml) 发布。
 
 如发现安全问题，请[私密报告漏洞](https://github.com/crypto-2042/webmcp-market/security/advisories/new)，避免在公开 Issue 中披露敏感信息。
 

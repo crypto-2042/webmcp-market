@@ -1,4 +1,4 @@
-# Validates code changes before they reach main.
+# Validate pull requests and every push to main without publishing.
 #
 # This workflow runs pull-request code with only a read token and no repository secrets.
 # It complements pr-check.yml, which deliberately validates contributed content using
@@ -6,6 +6,8 @@
 name: Code check
 
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'Dockerfile'

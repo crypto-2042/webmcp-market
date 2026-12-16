@@ -39,7 +39,7 @@ The default build uses the bundled contract snapshot. Set variables in the shell
 1. Protect main and require status checks and CODEOWNERS review. Verify account ownership, review evidence and changes to the baseline.
 2. Set the public support URL, security contact and actual log retention period. Document retention on both privacy pages. Set the canonical HTTPS origin when known. For handoff, confirm the extension installation URL, minimum version, protocol and allowed origin against [SiteConfigSchema](../packages/catalog/src/entry.ts).
 3. Run `pnpm build` and `pnpm check:release`. Stop on any failure. Only run `pnpm release:manifest` for an intended release. It writes `dist/manifest.json` and advances the protected baseline.
-4. The [Release workflow](../.github/workflows/release.yml) runs on pushes to main and manual dispatch. Successful builds upload the site and baseline artifacts. On main, a separate job attempts to commit baseline changes. Coordinate its permissions with branch protection. Deployment to a host remains a separate step.
+4. Every push to `main` runs [Code check](../.github/workflows/code-check.yml) without publishing. When ready to publish, open GitHub Actions, select [Release](../.github/workflows/release.yml), choose **Run workflow** and select `main`. The workflow only runs release jobs on that branch. After the tests and release checks pass, it uploads the site and baseline artifacts. A separate job attempts to commit baseline changes. Coordinate its permissions with branch protection. Deployment to a host remains a separate step.
 
 ## Docker deployment
 
