@@ -26,6 +26,17 @@ pnpm preview
 
 如需移交给扩展，请使用默认中文 Adapter 详情页或版本页。[当前锁定的扩展契约](packages/contracts/README.md)只识别默认详情路径。英文页可直接下载 JSON。
 
+## 使用 Docker 运行
+
+使用 Docker BuildKit 从源码构建公开目录，宿主机无需安装 Node.js。
+
+```bash
+docker build -t webmcp-market:local .
+docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 webmcp-market:local
+```
+
+打开[中文首页](http://127.0.0.1:8080/)。镜像仅提供正式构建的静态文件。GHCR 发布流程和 HTTPS 配置见 [Docker 部署手册](docs/deployment-runbook.md#docker-deployment)。
+
 ## 仓库结构
 
 | 路径                   | 用途                                                   |

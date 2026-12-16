@@ -30,3 +30,7 @@ The initial npm registry audit reported 17 findings. We updated Vite and Vitest,
 | zod           | 4.6.5 → 4.6.6                   | Developer tooling input validation                                                                                              |
 
 Run `pnpm install --frozen-lockfile`, `pnpm audit --registry=https://registry.npmjs.org` and the [repository checks](../README.md#verify-changes). Audits only cover vulnerabilities known to the registry at the time of the check. After upgrading a parent dependency, remove an override only when the dependency resolves to a fixed version without it.
+
+## Container images
+
+The [Dockerfile](../Dockerfile) pins both official images by digest. Node 24 on Debian provides Corepack and the build environment. The Nginx Alpine runtime serves static files without the Node.js toolchain. Review image updates independently of the npm lockfile. Rebuild and run the [container checks](deployment-runbook.md#local-verification) after each digest change.

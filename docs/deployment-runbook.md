@@ -1,6 +1,6 @@
 # Build, release and withdrawal runbook
 
-Version 0.1.0 is a source release. The public catalog starts empty. The repository has no deployment target. The release check blocks publication until a maintainer supplies a real security contact and an accurate log retention period.
+Version 0.1.0 is a source release. The public catalog starts empty. The release pipeline can publish an image to GitHub Container Registry (GHCR). No server is configured for automatic deployment. The release check blocks publication until a maintainer supplies a real security contact and an accurate log retention period.
 
 ## Build inputs
 
@@ -40,6 +40,38 @@ The default build uses the bundled contract snapshot. Set variables in the shell
 2. Set the public support URL, security contact and actual log retention period. Document retention on both privacy pages. Set the canonical HTTPS origin when known. For handoff, confirm the extension installation URL, minimum version, protocol and allowed origin against [SiteConfigSchema](../packages/catalog/src/entry.ts).
 3. Run `pnpm build` and `pnpm check:release`. Stop on any failure. Only run `pnpm release:manifest` for an intended release. It writes `dist/manifest.json` and advances the protected baseline.
 4. The [Release workflow](../.github/workflows/release.yml) runs on pushes to main and manual dispatch. Successful builds upload the site and baseline artifacts. On main, a separate job attempts to commit baseline changes. Coordinate its permissions with branch protection. Deployment to a host remains a separate step.
+
+## Docker deployment
+
+The [Dockerfile](../Dockerfile) builds the site with Node.js and the frozen pnpm lockfile. The final image serves only the public static tree through Nginx as an unprivileged user on port 8080. The [configuration generator](../scripts/docker-nginx.ts) checks the artifact’s header policy against the generator and translates the shared rules into Nginx locations. The local handoff preview and unpublished adapters stay out of the image.
+
+### Local verification
+
+From a checkout with Docker BuildKit, run the following commands. The smoke test uses an ephemeral loopback port, a read-only filesystem and temporary storage at `/tmp`. It checks both languages, response headers, asset caching and missing routes.
+
+```bash
+docker build -t webmcp-market:local .
+bash scripts/docker-smoke.sh webmcp-market:local
+```
+
+A local build works with the initial placeholder settings. Use the release pipeline for production.
+
+### Publish and serve an image
+
+- The [Docker workflow](../.github/workflows/docker.yml) builds and tests source on relevant pull requests and when launched manually. These runs do not publish images.
+- On main, the Release workflow calls Docker after the release gates pass and the baseline job succeeds. It downloads the same run’s `site` artifact, builds with `SITE_SOURCE=artifact`, tests the image and pushes it to GHCR using `GITHUB_TOKEN` with `packages: write`. The image tag uses the full source commit SHA of the workflow run. The hosted Linux runner builds for amd64. Source tags alone do not trigger this workflow.
+- Ensure the repository can write the package. For private packages, authenticate the target host to GHCR with read-only package access. Use the digest printed by the successful push to select the exact image.
+
+On the server, replace the digest placeholder with the published digest. Bind to loopback when the TLS reverse proxy runs on the same host.
+
+```bash
+image='ghcr.io/crypto-2042/webmcp-market@sha256:<digest>'
+docker pull "$image"
+docker run -d --name webmcp-market --restart unless-stopped \
+  --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 "$image"
+```
+
+Terminate HTTPS at the proxy and forward the entire origin to `http://127.0.0.1:8080`. Preserve the original path, status, CSP and cache headers. Keep the package route free of redirects and proxy caching. Match the configured log retention to the proxy and container logging settings. For upgrades, test the new container on a separate port, switch the proxy upstream and retire the old container. Check withdrawals before rolling back any image.
 
 ## Verify the deployed site
 

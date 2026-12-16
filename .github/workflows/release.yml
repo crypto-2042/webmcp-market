@@ -1,7 +1,4 @@
-# Builds and deploys the site from the protected branch.
-#
-# Only this workflow has deployment credentials. It runs on `push`, not on pull requests,
-# so contributed code is never executed with them.
+# Build and verify the static site before publishing the container image.
 name: Release
 
 on:
@@ -92,10 +89,6 @@ jobs:
           name: release-baseline
           path: .generated/release-baseline
 
-      # Deployment is intentionally left to the maintainers: the target host, the origin
-      # and the extension id are not decided yet. Add the platform's deploy action here
-      # once those inputs exist, and switch the site to `handoff` mode at the same time.
-
   record:
     # Only a push to main may persist the immutable record. The build job above has no
     # write token; this job only checks out the branch, downloads the baseline artifact
@@ -132,3 +125,12 @@ jobs:
           git add config/release-baseline.json
           git commit -m "chore(release): advance published baseline"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  image:
+    needs: record
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker.yml
+    with:
+      publish: true

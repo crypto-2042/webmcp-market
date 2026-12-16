@@ -28,3 +28,5 @@ apps/                     @crypto-2042
 
 package.json              @crypto-2042
 pnpm-lock.yaml            @crypto-2042
+Dockerfile                @crypto-2042
+.dockerignore             @crypto-2042

@@ -26,6 +26,17 @@ Open the [English catalog](http://127.0.0.1:4173/en/) or [Chinese catalog](http:
 
 For extension handoff, use the default Chinese adapter or version page. The [pinned extension contract](packages/contracts/README.md) only recognizes the default detail paths. English pages support direct JSON downloads.
 
+## Run with Docker
+
+Build the public catalog directly from source with Docker BuildKit. No host Node.js installation is required.
+
+```bash
+docker build -t webmcp-market:local .
+docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8080:8080 webmcp-market:local
+```
+
+Open [the English site](http://127.0.0.1:8080/en/). The container serves only the public build. See [Docker deployment](docs/deployment-runbook.md#docker-deployment) for GHCR publishing and HTTPS setup.
+
 ## Repository layout
 
 | Path                    | Purpose                                                                                          |
