@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "noEmit": true,
+    "paths": {
+      "@agent-tabset/protocol": ["./.generated/upstream-types/protocol.d.ts"]
+    }
+  },
+  "include": [".generated/contracts/**/*.ts"]
+}

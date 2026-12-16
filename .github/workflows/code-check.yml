@@ -1,0 +1,71 @@
+# Validates code changes before they reach main.
+#
+# This workflow runs pull-request code with only a read token and no repository secrets.
+# It complements pr-check.yml, which deliberately validates contributed content using
+# the protected base revisions of the validator and dependencies.
+name: Code check
+
+on:
+  pull_request:
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'config/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig*.json'
+      - 'vitest.config.ts'
+      - 'playwright.config.ts'
+      - 'eslint.config.mjs'
+      - 'prettier.config.mjs'
+      - '.github/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10.34.5
+
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Generate the pinned browser contract before checking its imports.
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck, lint and format
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Install browser for end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Chrome 155 for native WebMCP tests
+        run: |
+          curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/155.0.8054.0/linux64/chrome-linux64.zip" -o "$RUNNER_TEMP/chrome-linux64.zip"
+          unzip -q "$RUNNER_TEMP/chrome-linux64.zip" -d "$RUNNER_TEMP/chrome"
+          echo "AGENT_TABSET_CHROME_NATIVE=$RUNNER_TEMP/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+
+      - name: End-to-end tests
+        run: pnpm test:e2e

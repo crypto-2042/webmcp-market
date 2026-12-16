@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "entryId": "fixture-reader-v2",
+  "kind": "adapter",
+  "publisherId": "fixture-author",
+  "title": "Fixture Reader V2",
+  "summary": "使用单个 origin 与工具级 pathMatches 的合成 v2 adapter。",
+  "category": "developer-tools",
+  "tags": [],
+  "usage": [
+    {
+      "title": "发现工具",
+      "body": "在 Task 中打开目标页面，再显式发现工具。"
+    }
+  ],
+  "supportUrl": "https://example.test/support",
+  "status": "active",
+  "statusReason": null,
+  "adapterId": "fixture-reader-v2",
+  "recommendedVersion": "2.0.0"
+}

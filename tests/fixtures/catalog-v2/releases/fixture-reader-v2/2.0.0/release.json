@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "adapterId": "fixture-reader-v2",
+  "version": "2.0.0",
+  "publisherId": "fixture-author",
+  "sourceRepository": "https://example.test/author/fixture-reader-v2",
+  "sourceCommit": "0123456789abcdef0123456789abcdef01234567",
+  "license": "MIT",
+  "licenseUrl": "https://example.test/author/fixture-reader-v2/blob/main/LICENSE",
+  "changelog": "合成 v2 fixture，仅用于 origin 与 pathMatches 的契约验证。",
+  "minAgentTabsetVersion": "0.7.0",
+  "verification": [
+    {
+      "testedAt": "2026-12-07T10:00:00.000Z",
+      "agentTabsetVersion": "0.7.0",
+      "chromeVersion": "153.0.8010.12",
+      "platform": "macos",
+      "evidenceUrl": "https://example.test/evidence/fixture-reader-v2-2.0.0",
+      "notes": "合成 fixture 记录，不是真实站点验证。"
+    }
+  ],
+  "dataUse": {
+    "summary": "不向任何目标外发数据；工具只读取当前页面。",
+    "destinations": []
+  },
+  "status": "published",
+  "withdrawalReason": null,
+  "review": {
+    "reviewerId": "fixture-author",
+    "reviewedAt": "2026-12-07T11:00:00.000Z",
+    "evidenceUrl": "https://example.test/review/fixture-reader-v2-2.0.0"
+  },
+  "publishedAt": "2026-12-08T00:00:00.000Z",
+  "packagePath": "/packages/fixture-reader-v2/2.0.0/ba9c43c5d390a83bfb00e7b67a53b1c813ccb279d34c60816a07b5456c1e0c1e.json",
+  "packageBytes": 704,
+  "sourceDigest": "c62cdedad485a7507a2f29f5556e57689e25301d09a57565160150872050c3e1",
+  "packageDigest": "ba9c43c5d390a83bfb00e7b67a53b1c813ccb279d34c60816a07b5456c1e0c1e",
+  "manifest": {
+    "schemaVersion": 2,
+    "id": "fixture-reader-v2",
+    "name": "Fixture Reader V2",
+    "version": "2.0.0",
+    "description": "Synthetic v2 adapter for catalog and page-scope tests.",
+    "author": "Fixture Author",
+    "origin": "https://example.test:8443",
+    "entry": "index.js",
+    "tools": [
+      {
+        "name": "read_title",
+        "risk": "READ"
+      },
+      {
+        "name": "read_path",
+        "risk": "READ",
+        "pathMatches": "^/browse/[^/]+$"
+      }
+    ]
+  }
+}

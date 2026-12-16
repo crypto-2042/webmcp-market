@@ -1,0 +1,19 @@
+# Build outputs and generated files. Formatting them is meaningless and, for the
+# contract entry, impossible: it is rewritten wholesale by `contracts:emit`.
+dist/
+dist-fixture*/
+dist-handoff/
+artifacts/
+.generated/
+.npm-cache/
+.pw-browsers/
+test-results/
+playwright-report/
+node_modules/
+packages/contracts/vendor/agent-tabset/
+# Verbatim upstream fixtures: their exact bytes are part of the pinned package digest.
+tests/fixtures/adapter-v3/github/
+# Canonical fixture packages: formatting changes their bytes and published digests.
+tests/fixtures/catalog/releases/**/package.json
+tests/fixtures/catalog-v2/releases/**/package.json
+pnpm-lock.yaml

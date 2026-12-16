@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "adapterId": "fixture-v3-reader",
+  "version": "3.0.0",
+  "publisherId": "fixture-author",
+  "sourceRepository": "https://example.test/author/fixture-v3-reader",
+  "sourceCommit": "0123456789abcdef0123456789abcdef01234567",
+  "license": "MIT",
+  "licenseUrl": "https://example.test/author/fixture-v3-reader/blob/main/LICENSE",
+  "changelog": "合成 V3 fixture，仅用于签名、路径模板和版本比较测试。",
+  "minAgentTabsetVersion": "2.4.0",
+  "verification": [
+    {
+      "testedAt": "2026-12-15T10:00:00.000Z",
+      "agentTabsetVersion": "2.4.0",
+      "chromeVersion": "155.0.8054.0",
+      "platform": "macos",
+      "evidenceUrl": "https://example.test/evidence/fixture-v3-reader-3.0.0",
+      "notes": "合成 fixture 记录，不是真实站点验证。"
+    }
+  ],
+  "dataUse": {
+    "summary": "不向任何目标外发数据；工具只读取当前页面。",
+    "destinations": []
+  },
+  "status": "published",
+  "withdrawalReason": null,
+  "review": {
+    "reviewerId": "fixture-author",
+    "reviewedAt": "2026-12-15T11:00:00.000Z",
+    "evidenceUrl": "https://example.test/review/fixture-v3-reader-3.0.0"
+  },
+  "publishedAt": "2026-12-16T00:00:00.000Z",
+  "packagePath": "/packages/fixture-v3-reader/3.0.0/ed1088e671db488381b873825183394528a275bb1034993933fdb66f79a5c437.json",
+  "packageBytes": 1493,
+  "sourceDigest": "d128d1bdff56eb1b1fa60a72865914328cb54a0f1de3c3dedf9e5e8b955fafe6",
+  "packageDigest": "ed1088e671db488381b873825183394528a275bb1034993933fdb66f79a5c437",
+  "manifest": {
+    "schemaVersion": 3,
+    "id": "fixture-v3-reader",
+    "name": "Fixture V3 Reader",
+    "version": "3.0.0",
+    "description": "Synthetic V3 adapter used only by tests.",
+    "author": "Fixture Author",
+    "origin": "https://v3.example.test:8443",
+    "entry": "index.js",
+    "capabilities": {
+      "domRead": true,
+      "domWrite": true,
+      "network": ["https://v3.example.test:8443"],
+      "openTabs": true,
+      "storage": false
+    },
+    "publisher": {
+      "publicKey": "84d0f893e198b4e6ca0adbc236535f52f5d3cc197c9366a93554e5153970876c",
+      "signature": "88a8cffa7748048987081ce678f66ccbf8ea26a4dce3f2badab7d5367519dcfe0f370b7baa70276b3c9257e2d73bc9c5ef4e14005492ba6d08e6619f91ecd201"
+    },
+    "tools": [
+      {
+        "name": "read_title",
+        "title": "Read entry title",
+        "description": "Read the entry title with updated semantics.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": ["title"]
+        },
+        "annotations": {
+          "readOnlyHint": true,
+          "untrustedContentHint": true
+        },
+        "risk": "READ",
+        "pathMatches": "/entries/:id"
+      },
+      {
+        "name": "open_item",
+        "title": "Open entry",
+        "description": "Click the page-provided entry link.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "annotations": {
+          "readOnlyHint": false
+        },
+        "risk": "WRITE",
+        "pathMatches": "/entries/:id"
+      }
+    ]
+  }
+}

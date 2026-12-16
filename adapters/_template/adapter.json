@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 3,
+  "id": "example-page-title",
+  "name": "Example Page Title",
+  "version": "1.0.0",
+  "description": "Template adapter for one site origin. Replace every example value before packaging.",
+  "author": "Your Name",
+  "origin": "https://example.test",
+  "entry": "index.js",
+  "capabilities": {
+    "domRead": true,
+    "domWrite": false,
+    "network": [],
+    "openTabs": false,
+    "storage": false
+  },
+  "tools": [
+    {
+      "name": "read_page_title",
+      "title": "Read page title",
+      "description": "Read the title and path of the current page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["title", "path"]
+      },
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "read_item",
+      "title": "Read item",
+      "description": "Read the item id from a page whose path is /items/<id>.",
+      "pathMatches": "/items/:id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "annotations": { "readOnlyHint": true }
+    }
+  ]
+}

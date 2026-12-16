@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "adapterId": "fixture-reader",
+  "version": "1.0.0",
+  "publisherId": "fixture-author",
+  "sourceRepository": "https://example.test/author/fixture-reader",
+  "sourceCommit": "be97f55207d7386e62567fa1fa8d1ce1bc0a08e2",
+  "license": "MIT",
+  "licenseUrl": "https://example.test/author/fixture-reader/blob/main/LICENSE",
+  "changelog": "合成 fixture 的初始版本，仅用于契约验证。",
+  "minAgentTabsetVersion": "0.7.0",
+  "verification": [
+    {
+      "testedAt": "2026-09-20T10:00:00.000Z",
+      "agentTabsetVersion": "0.7.0",
+      "chromeVersion": "153.0.8010.12",
+      "platform": "macos",
+      "evidenceUrl": "https://example.test/evidence/fixture-reader-1.0.0",
+      "notes": "合成 fixture 记录。真实站点验证必须另行提供，不能用本记录替代。"
+    }
+  ],
+  "dataUse": {
+    "summary": "不向任何目标外发数据；工具只读取当前页面的标题。",
+    "destinations": []
+  },
+  "status": "published",
+  "withdrawalReason": null,
+  "review": {
+    "reviewerId": "fixture-author",
+    "reviewedAt": "2026-09-21T10:00:00.000Z",
+    "evidenceUrl": "https://example.test/review/fixture-reader-1.0.0"
+  },
+  "publishedAt": "2026-09-22T10:00:00.000Z",
+  "packagePath": "/packages/fixture-reader/1.0.0/53bbbf0e5c021009d198425e596d4b49c302516422726288676aad242b2a579e.json",
+  "packageBytes": 417,
+  "sourceDigest": "ada1978d753df90fb78bd28602719f9581cc1fd7fe6df50ad2445e855960feb2",
+  "packageDigest": "53bbbf0e5c021009d198425e596d4b49c302516422726288676aad242b2a579e",
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "fixture-reader",
+    "name": "Fixture Reader",
+    "version": "1.0.0",
+    "author": "Fixture Author",
+    "matches": ["https://example.test/*"],
+    "excludeMatches": [],
+    "entry": "index.js",
+    "tools": [{ "name": "read_title", "risk": "READ" }]
+  }
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Keep the locked upstream source byte-identical on every platform.
+/packages/contracts/vendor/agent-tabset/** -text

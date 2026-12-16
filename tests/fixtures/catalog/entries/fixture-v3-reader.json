@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "entryId": "fixture-v3-reader",
+  "kind": "adapter",
+  "publisherId": "fixture-author",
+  "title": "V3 Fixture Adapter",
+  "summary": "使用 V3 清单、签名与路径模板的合成 adapter。",
+  "category": "developer-tools",
+  "tags": [],
+  "usage": [
+    {
+      "title": "打开支持页面",
+      "body": "在 Task 中打开目标页面，再显式发现工具。"
+    }
+  ],
+  "supportUrl": "https://example.test/support",
+  "status": "active",
+  "statusReason": null,
+  "adapterId": "fixture-v3-reader",
+  "recommendedVersion": "3.0.0"
+}

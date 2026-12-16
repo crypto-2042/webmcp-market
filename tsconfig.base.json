@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+    "types": [],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "useUnknownInCatchVariables": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": false,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+
+    // Workspace packages are consumed as TypeScript source, not as built artifacts: Node
+    // runs the sources directly via type stripping and Vite bundles the same files. Path
+    // mapping is therefore the right mechanism, and composite project references are not —
+    // they would require declaration emit for packages that never emit anything.
+    //
+    // `@agent-tabset/protocol` maps to a generated type-only shim, because the reviewed
+    // upstream package is private and has no node_modules presence. `contracts:emit`
+    // writes that shim, so the target always exists.
+    "paths": {
+      "@webmcp-market/catalog": ["./packages/catalog/src/index.ts"],
+      "@webmcp-market/contracts": ["./packages/contracts/src/index.ts"],
+      "@webmcp-market/generator": ["./packages/generator/src/index.ts"],
+      "@agent-tabset/protocol": ["./.generated/upstream-types/protocol/index.d.ts"],
+      "@agent-tabset/domain": ["./.generated/upstream-types/domain/index.d.ts"]
+    }
+  }
+}

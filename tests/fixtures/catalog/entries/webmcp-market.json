@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "entryId": "webmcp-market",
+  "kind": "native",
+  "publisherId": "webmcp-market",
+  "title": "WebMCP Market 目录",
+  "summary": "本站自身是一个原生 WebMCP 站点：提供只读工具用于检索目录条目与读取单条详情，无需抓取页面。",
+  "category": "developer-tools",
+  "tags": [],
+  "usage": [
+    {
+      "title": "在 Task 中打开本站",
+      "body": "用普通浏览器打开即可阅读；要让 Task 调用工具，需要该标签页被某个 Task 拥有。"
+    },
+    {
+      "title": "发现工具",
+      "body": "在 Task 中对本站目录页显式发现工具，应看到 search_webmcp 与 get_webmcp 两个只读工具。Adapter 详情页还会注册 open_target_site 动作工具。"
+    },
+    {
+      "title": "检索目录",
+      "body": "调用 search_webmcp，可用 query 做全文匹配，或用 kind / category / domain 收窄。结果含条目 ID、类型、适用域名与已声明工具。"
+    },
+    {
+      "title": "读取详情",
+      "body": "用 search_webmcp 返回的 entryId 调用 get_webmcp，得到使用步骤、工具与风险、许可证、源码仓库、包体积与验证记录。"
+    },
+    {
+      "title": "注意用途边界",
+      "body": "两个工具只读取本站已公开的目录数据。它们不探测安装状态、不读取浏览历史，也不代表本站能帮 Agent 安装任何东西。"
+    }
+  ],
+  "supportUrl": "https://github.com/webmcp-market/adapters/issues",
+  "status": "active",
+  "statusReason": null,
+  "entryUrl": "https://marketplace.test/",
+  "domains": ["marketplace.test"],
+  "capabilities": "原生 WebMCP 工具：两个只读目录工具 search_webmcp（按全文与 kind/category/status/domain 检索目录条目）与 get_webmcp（按 entryId 读取单条条目的使用步骤、工具声明、许可证、源码仓库、包体积、数据使用说明与验证记录）；另有页面级动作工具 open_target_site，仅在 Adapter 详情页可用，调用时尝试点击页面上的目标站点链接（readOnlyHint: false），返回只确认点击已派发、不确认新标签页已打开。",
+  "loginRequired": false,
+  "verification": {
+    "testedAt": "2026-10-19T05:45:00.000Z",
+    "agentTabsetVersion": "0.7.0",
+    "chromeVersion": "155.0.8054.0",
+    "platform": "macos",
+    "evidenceUrl": "https://github.com/webmcp-market/adapters/blob/main/verification/webmcp-market-native-tools.md",
+    "notes": "经真实扩展链路实测（固定 revision 5352732 的扩展包与 gateway，Chrome 155，页面经 http://127.0.0.1 安全上下文）：browser_webmcp_discover 返回两个目录工具且 readOnlyHint 均为 true，browser_webmcp_call 调用两者均成功。动作工具 open_target_site 尚未经真实扩展链路调用；未验证审批路径与并发挂起，未在 macos 以外平台验证。"
+  },
+  "ownershipEvidenceUrl": null
+}

@@ -1,0 +1,134 @@
+# Builds and deploys the site from the protected branch.
+#
+# Only this workflow has deployment credentials. It runs on `push`, not on pull requests,
+# so contributed code is never executed with them.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A half-deployed catalog would be worse than a late one, so runs never overlap.
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10.34.5
+
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck and lint
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Install browser for end-to-end tests
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Chrome 155 for native WebMCP tests
+        run: |
+          curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/155.0.8054.0/linux64/chrome-linux64.zip" -o "$RUNNER_TEMP/chrome-linux64.zip"
+          unzip -q "$RUNNER_TEMP/chrome-linux64.zip" -d "$RUNNER_TEMP/chrome"
+          echo "AGENT_TABSET_CHROME_NATIVE=$RUNNER_TEMP/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      - name: Release checks
+        # Blocks on placeholder configuration, a stub contract, a weakened CSP, a changed
+        # published digest, and any dirty-checkout override.
+        run: |
+          if [ -n "$AGENT_TABSET_ALLOW_DIRTY" ]; then
+            echo "::error::AGENT_TABSET_ALLOW_DIRTY must not be set in a release build."
+            exit 1
+          fi
+          pnpm check:release
+
+      - name: Record what shipped
+        run: pnpm release:manifest
+
+      - name: Stage the advanced baseline
+        run: |
+          mkdir -p .generated/release-baseline/config
+          cp config/release-baseline.json .generated/release-baseline/config/release-baseline.json
+
+      - name: Publish the artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: site
+          path: dist/
+          # Keep hidden files produced in dist/ (if any) with the deployed artifact.
+          include-hidden-files: true
+
+      - name: Publish the baseline artifact
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.0
+        with:
+          name: release-baseline
+          path: .generated/release-baseline
+
+      # Deployment is intentionally left to the maintainers: the target host, the origin
+      # and the extension id are not decided yet. Add the platform's deploy action here
+      # once those inputs exist, and switch the site to `handoff` mode at the same time.
+
+  record:
+    # Only a push to main may persist the immutable record. The build job above has no
+    # write token; this job only checks out the branch, downloads the baseline artifact
+    # and commits it, without executing repository code.
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-baseline
+          path: ${{ runner.temp }}/release-baseline
+
+      - name: Commit the advanced baseline
+        run: |
+          baseline=$(find "$RUNNER_TEMP/release-baseline" -type f -name release-baseline.json -print -quit)
+          if [ -z "$baseline" ]; then
+            echo "::error::The release-baseline artifact did not contain release-baseline.json."
+            exit 1
+          fi
+          cp "$baseline" config/release-baseline.json
+          if git diff --quiet -- config/release-baseline.json; then
+            echo "Baseline is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/release-baseline.json
+          git commit -m "chore(release): advance published baseline"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

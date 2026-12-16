@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.generated/
+.npm-cache/
+.pw-browsers/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.pnpm-store/
+dist-fixture*/
+dist-handoff/
+
+# Local deployment settings and signing material.
+config/*.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.local.env
+.envrc
+
+# Finder metadata and local delivery archives.
+.DS_Store
+/artifacts/
+
+# Local environment settings.
+.env
+.env.*

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "owners": [
+    {
+      "adapterId": "fixture-reader",
+      "publisherId": "fixture-author",
+      "contributorAccounts": ["fixture-author"]
+    },
+    {
+      "adapterId": "fixture-v3-reader",
+      "publisherId": "fixture-author",
+      "contributorAccounts": ["fixture-author"]
+    }
+  ]
+}

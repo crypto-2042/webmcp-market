@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "packageRevision": "f04c838fc3c39c2f242f3ae3835f14f851ff257d",
+  "packageSchemaVersion": 1,
+  "handoffContract": "marketplace-v1",
+  "handoffRevision": "f04c838fc3c39c2f242f3ae3835f14f851ff257d",
+  "valibotVersion": "1.5.0",
+  "snapshotDigest": "60885bb452201a6c00ae13121db7da7d94088dde41954f7a3e26ba0bb766f623"
+}

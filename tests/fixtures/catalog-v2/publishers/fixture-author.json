@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "publisherId": "fixture-author",
+  "displayName": "Fixture Author",
+  "profileUrl": "https://example.test/author",
+  "repositoryUrl": "https://example.test/author/repo",
+  "supportUrl": "https://example.test/support"
+}

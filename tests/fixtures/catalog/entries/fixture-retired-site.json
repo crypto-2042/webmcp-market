@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entryId": "fixture-retired-site",
+  "kind": "native",
+  "publisherId": "fixture-author",
+  "title": "Retired Fixture Site",
+  "summary": "一个合成的原生 WebMCP 测试站点。",
+  "category": "developer-tools",
+  "tags": [],
+  "usage": [
+    {
+      "title": "打开站点",
+      "body": "用普通浏览器打开，并确认 Task 拥有该页面。"
+    }
+  ],
+  "supportUrl": "https://example.test/support",
+  "status": "deprecated",
+  "statusReason": "合成的弃用状态，用于测试目录筛选。",
+  "entryUrl": "https://example.test/retired",
+  "domains": ["example.test"],
+  "capabilities": "合成的能力说明，仅用于契约验证，不代表真实站点能力。",
+  "loginRequired": false,
+  "verification": {
+    "testedAt": "2026-09-20T10:00:00.000Z",
+    "agentTabsetVersion": "0.7.0",
+    "chromeVersion": "153.0.8010.12",
+    "platform": "macos",
+    "evidenceUrl": "https://example.test/evidence/native",
+    "notes": "合成 fixture 记录，不是真实站点验证。"
+  },
+  "ownershipEvidenceUrl": null
+}

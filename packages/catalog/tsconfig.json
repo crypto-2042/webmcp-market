@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // No "types": ["node"] on purpose. This package is bundled into the browser, so the
+    // absence of Node globals is enforced by the type system rather than by review: a
+    // `node:` import or a `process` reference fails to compile here.
+    "lib": ["ES2023", "DOM"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"]
+}

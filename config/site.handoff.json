@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "mode": "handoff",
+  "siteOrigin": "http://127.0.0.1:4173/",
+  "supportUrl": "https://marketplace.test/support",
+  "securityContact": "fixture security contact",
+  "logRetentionDays": 14,
+  "extensionInstallUrl": "https://marketplace.test/install",
+  "minHandoffExtensionVersion": "0.8.0",
+  "handoffContract": "marketplace-v1"
+}

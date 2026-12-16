@@ -1,0 +1,30 @@
+# Ownership boundaries.
+#
+# The purpose of this file is negative: it stops a contribution pull request from granting
+# itself publication rights. `content/ownership.json` decides which publisher may submit
+# which adapter, so a PR that could edit it could claim someone else's adapter.
+#
+# Everything that decides what gets published, or how it is judged, is owned by the
+# maintainers. Only `content/` is open to contribution.
+
+# Contribution surface: reviewed, but a contributor may author it.
+content/                  @crypto-2042
+tests/fixtures/           @crypto-2042
+
+# Publication authority and review records. A PR that changes these needs a maintainer.
+content/ownership.json    @crypto-2042
+config/release-baseline.json @crypto-2042
+config/site.json          @crypto-2042
+config/site.handoff.json  @crypto-2042
+config/tags.json          @crypto-2042
+
+# The validators. If a contribution could change these, it could approve itself.
+scripts/                  @crypto-2042
+packages/                 @crypto-2042
+apps/                     @crypto-2042
+
+# CI and the pinned upstream revision.
+.github/                  @crypto-2042
+
+package.json              @crypto-2042
+pnpm-lock.yaml            @crypto-2042

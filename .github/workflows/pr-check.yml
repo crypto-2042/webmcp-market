@@ -1,0 +1,68 @@
+# Validates a contribution pull request.
+#
+# The security property this workflow exists to provide: a PR cannot execute its own code
+# in a job that has any secret or write permission. Two mechanisms together achieve it:
+#
+#   1. `on.pull_request.paths` limits the trigger to content files. Mixed PRs also run
+#      the code check. Changes to protected files need maintainer review.
+#   2. The checkout takes the *base* revision, so the validator, the lockfile and the
+#      workflows are the protected ones. Only `content/` and `tests/fixtures/` are copied from
+#      the PR head.
+#
+# `pull_request_target` is deliberately not used: it runs with a write token, and combining
+# that with a checkout of untrusted code is the classic privilege-escalation mistake.
+name: PR check
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'tests/fixtures/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the protected base revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
+        with:
+          version: 10.34.5
+
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install from the protected lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Take only the contributed content
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --depth=1 origin "$HEAD_SHA"
+          # Only data files. A PR cannot alter the validator that judges it.
+          # Remove the base copies first: `git checkout <tree> -- <path>` overlays files
+          # but leaves paths the PR deleted in place, which would validate stale data.
+          rm -rf content tests/fixtures
+          mkdir -p content tests/fixtures
+          git archive --format=tar "$HEAD_SHA" content tests/fixtures | tar -x -C .
+
+      - name: Build the contract bridge
+        run: |
+          node scripts/contracts-prepare.ts
+          node scripts/contracts-emit.ts
+
+      - name: Validate the catalog
+        run: pnpm validate:catalog
+
+      - name: Unit tests
+        run: pnpm test

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "adapterId": "fixture-v3-reader",
+  "version": "2.0.0",
+  "publisherId": "fixture-author",
+  "sourceRepository": "https://example.test/author/fixture-v3-reader",
+  "sourceCommit": "0123456789abcdef0123456789abcdef01234567",
+  "license": "MIT",
+  "licenseUrl": "https://example.test/author/fixture-v3-reader/blob/main/LICENSE",
+  "changelog": "合成 V3 fixture，仅用于签名、路径模板和版本比较测试。",
+  "minAgentTabsetVersion": "2.4.0",
+  "verification": [
+    {
+      "testedAt": "2026-12-15T10:00:00.000Z",
+      "agentTabsetVersion": "2.4.0",
+      "chromeVersion": "155.0.8054.0",
+      "platform": "macos",
+      "evidenceUrl": "https://example.test/evidence/fixture-v3-reader-2.0.0",
+      "notes": "合成 fixture 记录，不是真实站点验证。"
+    }
+  ],
+  "dataUse": {
+    "summary": "不向任何目标外发数据；工具只读取当前页面。",
+    "destinations": []
+  },
+  "status": "published",
+  "withdrawalReason": null,
+  "review": {
+    "reviewerId": "fixture-author",
+    "reviewedAt": "2026-12-15T11:00:00.000Z",
+    "evidenceUrl": "https://example.test/review/fixture-v3-reader-2.0.0"
+  },
+  "publishedAt": "2026-12-15T12:00:00.000Z",
+  "packagePath": "/packages/fixture-v3-reader/2.0.0/5454c7a5adf2922432f8ca317866a944e3e3d6a511740e14e7802a754dff9a90.json",
+  "packageBytes": 769,
+  "sourceDigest": "b97530d30e4deab368f6e0c53f591f3fe9299143847f86fa41ac9b21939ab79c",
+  "packageDigest": "5454c7a5adf2922432f8ca317866a944e3e3d6a511740e14e7802a754dff9a90",
+  "manifest": {
+    "schemaVersion": 3,
+    "id": "fixture-v3-reader",
+    "name": "Fixture V3 Reader",
+    "version": "2.0.0",
+    "description": "Synthetic V3 adapter used only by tests.",
+    "author": "Fixture Author",
+    "origin": "https://v3.example.test",
+    "entry": "index.js",
+    "capabilities": {
+      "domRead": true,
+      "domWrite": false,
+      "network": ["https://v3.example.test"],
+      "openTabs": false,
+      "storage": false
+    },
+    "tools": [
+      {
+        "name": "read_title",
+        "title": "Read title",
+        "description": "Read the page title.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": {
+          "type": "object",
+          "required": ["title"]
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "risk": "READ",
+        "pathMatches": "/items/:id"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "webmcp-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static WebMCP marketplace: catalog, review and download of AgentTabset adapters.",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=24 <26"
+  },
+  "scripts": {
+    "build": "node scripts/contracts-prepare.ts && node scripts/contracts-emit.ts && node scripts/build-adapters.ts && pnpm validate:catalog && pnpm exec vite build --config apps/web/vite.config.ts --emptyOutDir && pnpm exec vite build --config packages/contracts/vite.browser.config.ts && node scripts/generate.ts && pnpm exec vite build --config apps/web/vite.config.ts --emptyOutDir --outDir .generated/sites/local && node scripts/generate.ts --out-dir .generated/sites/local --assets-dir .generated/sites/local --site-config config/site.handoff.json --local-preview",
+    "preview": "node scripts/preview.ts --out-dir dist --prefer-local --port 4173",
+    "validate:catalog": "node scripts/validate-catalog.ts",
+    "typecheck": "tsc -b --pretty false",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build-fixtures.ts && playwright test --project=chromium --project=native-tools",
+    "test:integration": "node scripts/build-fixtures.ts && playwright test --project=native-chain",
+    "check:release": "node scripts/release-check.ts",
+    "adapter:pack": "node scripts/pack-adapter.ts",
+    "release:manifest": "node scripts/release-manifest.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.13.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@valibot/to-json-schema": "1.8.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "eslint": "10.11.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.9.9",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.1",
+    "vite": "8.3.3",
+    "vitest": "5.0.3"
+  },
+  "dependencies": {
+    "@webmcp-market/catalog": "workspace:*",
+    "@webmcp-market/contracts": "workspace:*",
+    "@webmcp-market/generator": "workspace:*",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "valibot": "1.5.0"
+  }
+}

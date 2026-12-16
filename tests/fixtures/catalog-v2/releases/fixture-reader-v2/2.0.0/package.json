@@ -1,0 +1,24 @@
+{
+  "manifest": {
+    "schemaVersion": 2,
+    "id": "fixture-reader-v2",
+    "name": "Fixture Reader V2",
+    "version": "2.0.0",
+    "description": "Synthetic v2 adapter for catalog and page-scope tests.",
+    "author": "Fixture Author",
+    "origin": "https://example.test:8443",
+    "entry": "index.js",
+    "tools": [
+      {
+        "name": "read_title",
+        "risk": "READ"
+      },
+      {
+        "name": "read_path",
+        "risk": "READ",
+        "pathMatches": "^/browse/[^/]+$"
+      }
+    ]
+  },
+  "source": "agentTabset.registerTool({name:'read_title',description:'Read fixture title',inputSchema:{type:'object'},risk:'READ',execute(){return {title:document.title};}});\nagentTabset.registerTool({name:'read_path',description:'Read fixture path',inputSchema:{type:'object'},risk:'READ',execute(){return {path:location.pathname};}});"
+}

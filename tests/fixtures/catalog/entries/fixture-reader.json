@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "entryId": "fixture-reader",
+  "kind": "adapter",
+  "publisherId": "fixture-author",
+  "title": "Fixture Reader",
+  "summary": "读取确定性测试页面的标题。",
+  "category": "developer-tools",
+  "tags": [],
+  "usage": [{ "title": "发现工具", "body": "在 Task 中打开测试页面，再显式发现工具。" }],
+  "supportUrl": "https://example.test/support",
+  "status": "active",
+  "statusReason": null,
+  "adapterId": "fixture-reader",
+  "recommendedVersion": "1.0.0"
+}

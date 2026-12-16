@@ -1,0 +1,21 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "fixture-reader",
+    "name": "Fixture Reader",
+    "version": "1.0.0",
+    "author": "Fixture Author",
+    "matches": [
+      "https://example.test/*"
+    ],
+    "excludeMatches": [],
+    "entry": "index.js",
+    "tools": [
+      {
+        "name": "read_title",
+        "risk": "READ"
+      }
+    ]
+  },
+  "source": "agentTabset.registerTool({name:'read_title',description:'Read fixture title',inputSchema:{type:'object'},risk:'READ',execute(){return {title:document.title};}});"
+}

@@ -1,0 +1,167 @@
+/*
+ * Design tokens — Apple Human Interface & apple.com aesthetic.
+ *
+ * Palette follows Apple's neutral studio hierarchy: crisp white hero and elevated cards on
+ * a cool light-grey canvas (#f5f5f7) in light mode, and deep charcoal surfaces on true
+ * black in dark mode. Accent colour is reserved for primary actions and interactive links.
+ *
+ * Accessibility invariant: nothing relies on colour alone to convey meaning. Every
+ * semantic badge, status indicator, notice, and current navigation item carries text and a
+ * structural cue (border, weight, indicator geometry, or underline).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography — native Apple SF Pro + PingFang SC stack, zero external requests. */
+  --font-display:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-text:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono:
+    'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Surfaces */
+  --bg: #ffffff;
+  --bg-canvas: #f5f5f7;
+  --bg-hero: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f7;
+  --bg-surface-hover: #fbfbfd;
+  --bg-nav: rgba(255, 255, 255, 0.78);
+  --bg-code: #f5f5f7;
+  --bg-hero-glow: radial-gradient(
+    ellipse 70% 55% at 50% -10%,
+    rgba(0, 113, 227, 0.065),
+    transparent 70%
+  );
+
+  /* Ink */
+  --fg: #1d1d1f;
+  --fg-secondary: #424245;
+  --fg-muted: #6e6e73;
+
+  /* Hairlines & control borders */
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border: #d2d2d7;
+  --border-strong: #b0b0b8;
+
+  /* Apple Blue interactive accents */
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-active: #0066cc;
+  --accent-link: #0066cc;
+  --accent-fg: #ffffff;
+  --accent-tint: rgba(0, 113, 227, 0.1);
+  --accent-ring: rgba(0, 113, 227, 0.36);
+
+  /* Kind badges */
+  --kind-adapter-bg: rgba(0, 113, 227, 0.1);
+  --kind-adapter-fg: #0058b0;
+  --kind-native-bg: rgba(88, 86, 214, 0.1);
+  --kind-native-fg: #4340b5;
+
+  /* Semantic status & risk (always paired with text + structural cue) */
+  --status-ok-bg: #edf8f0;
+  --status-ok-fg: #1a6f33;
+  --status-ok-border: #b3e2c0;
+  --status-ok-dot: #248a3d;
+
+  --notice-bg: #fff9eb;
+  --notice-fg: #734c00;
+  --notice-border: #c98f12;
+  --notice-subtle-border: #efd79b;
+  --notice-dot: #d4940a;
+
+  --danger-bg: #fff2f2;
+  --danger-fg: #a31b1b;
+  --danger-border: #d93025;
+  --danger-subtle-border: #f3c1bf;
+  --danger-dot: #d93025;
+
+  /* Geometry & elevation */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 980px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 24px rgba(0, 0, 0, 0.035);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 18px 40px rgba(0, 0, 0, 0.075);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Layout & rhythm */
+  --space: 1rem;
+  --measure: 68ch;
+  --container-max: 65rem;
+  --container-reading: 52rem;
+  --gutter: clamp(1rem, 3.5vw, 2rem);
+  --nav-height: 3.25rem;
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-canvas: #000000;
+    --bg-hero: #0a0a0c;
+    --bg-surface: #161617;
+    --bg-subtle: #1d1d1f;
+    --bg-surface-hover: #222225;
+    --bg-nav: rgba(22, 22, 23, 0.78);
+    --bg-code: #1d1d1f;
+    --bg-hero-glow: radial-gradient(
+      ellipse 70% 55% at 50% -10%,
+      rgba(41, 151, 255, 0.14),
+      transparent 70%
+    );
+
+    --fg: #f5f5f7;
+    --fg-secondary: #d2d2d7;
+    --fg-muted: #a1a1a6;
+
+    --border-hairline: rgba(255, 255, 255, 0.1);
+    --border: #38383c;
+    --border-strong: #55555c;
+
+    --accent: #0071e3;
+    --accent-hover: #147ce5;
+    --accent-active: #0066cc;
+    --accent-link: #2997ff;
+    --accent-fg: #ffffff;
+    --accent-tint: rgba(41, 151, 255, 0.16);
+    --accent-ring: rgba(41, 151, 255, 0.45);
+
+    --kind-adapter-bg: rgba(41, 151, 255, 0.16);
+    --kind-adapter-fg: #66b5ff;
+    --kind-native-bg: rgba(125, 122, 255, 0.18);
+    --kind-native-fg: #a9a7ff;
+
+    --status-ok-bg: rgba(48, 209, 88, 0.14);
+    --status-ok-fg: #65e386;
+    --status-ok-border: rgba(48, 209, 88, 0.34);
+    --status-ok-dot: #30d158;
+
+    --notice-bg: rgba(255, 214, 10, 0.11);
+    --notice-fg: #f7cf46;
+    --notice-border: #d9ac16;
+    --notice-subtle-border: rgba(255, 214, 10, 0.28);
+    --notice-dot: #ffd60a;
+
+    --danger-bg: rgba(255, 69, 58, 0.14);
+    --danger-fg: #ff7a72;
+    --danger-border: #ff453a;
+    --danger-subtle-border: rgba(255, 69, 58, 0.32);
+    --danger-dot: #ff453a;
+
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.36);
+    --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 16px 40px rgba(0, 0, 0, 0.55);
+    --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
